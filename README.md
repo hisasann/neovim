@@ -59,10 +59,10 @@ This config does not open Claude inside Neovim. Run `claude` in another tmux pan
 
 | Key | Action |
 |---|---|
-| `<Space>ab` | Add the current file to Claude |
-| `<Space>as` (visual) | Send the selection to Claude |
-| `<Space>aa` | Accept Claude's diff |
-| `<Space>ad` | Reject Claude's diff |
+| `<Space>cb` | Add the current file to Claude |
+| `<Space>cs` (visual) | Send the selection to Claude |
+| `<Space>ca` | Accept Claude's diff |
+| `<Space>cd` | Reject Claude's diff |
 
 ## Shell setup
 
