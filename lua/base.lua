@@ -29,7 +29,7 @@ function run_storm(directory, on_confirm)
 		end
 		local buf = vim.api.nvim_create_buf(false, true)
 		vim.api.nvim_buf_set_name(buf, "vim-ui-input")
-		vim.api.nvim_buf_set_option(buf, "filetype", "vim-ui-input")
+		vim.bo[buf].filetype = "vim-ui-input"
 		cache_bufnr = buf
 		return buf
 	end
@@ -50,11 +50,11 @@ function run_storm(directory, on_confirm)
 			title_pos = "left",
 			noautocmd = true,
 		})
-		vim.api.nvim_win_set_option(win, "number", false)
-		vim.api.nvim_win_set_option(win, "relativenumber", false)
-		vim.api.nvim_win_set_option(win, "wrap", false)
-		vim.api.nvim_win_set_option(win, "cursorline", false)
-		vim.api.nvim_win_set_option(win, "winhighlight", "FloatBorder:InputFloatBorder,NormalFloat:Normal")
+		vim.wo[win].number = false
+		vim.wo[win].relativenumber = false
+		vim.wo[win].wrap = false
+		vim.wo[win].cursorline = false
+		vim.wo[win].winhighlight = "FloatBorder:InputFloatBorder,NormalFloat:Normal"
 		--vim.fn.sign_place(1, "", "InputPrompt", buffer, { lnum = vim.fn.line(".") })
 		return win
 	end
@@ -62,7 +62,7 @@ function run_storm(directory, on_confirm)
 	local buffer = get_buffer()
 	local prompt = "JetBrains IDE Command:"
 
-	local on_confirm = vim.F.if_nil(on_confirm, function(shell_file_name)
+	on_confirm = on_confirm or function(shell_file_name)
 		local row = unpack(vim.api.nvim_win_get_cursor(0))
 		print(directory)
 		local cmd = ":silent exec '!command sh"
@@ -76,7 +76,7 @@ function run_storm(directory, on_confirm)
 			.. "'"
 		vim.cmd(cmd)
 		print(shell_file_name)
-	end)
+	end
 
 	local window = open_window(buffer, prompt)
 

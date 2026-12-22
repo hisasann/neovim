@@ -8,41 +8,61 @@
 
 # My neovim settings
 
+Requires **Neovim 0.12 or later** (tested on 0.13.0).
+
+Plugins are managed with [lazy.nvim](https://github.com/folke/lazy.nvim).
+This config used packer.nvim until 2026-12, but packer.nvim is no longer maintained, so it moved to lazy.nvim.
+
+- The plugin list is in `lua/plugins.lua`
+- Each plugin's settings are in `plugin/*.lua`
+- `:Lazy` opens the plugin manager. `:Lazy sync` installs and updates everything
+
 ## Plugins
 
-- [wbthomason/packer.nvim: A use-package inspired plugin manager for Neovim. Uses native packages, supports Luarocks dependencies, written in Lua, allows for expressive config](https://github.com/wbthomason/packer.nvim)
-- [nvim-telescope/telescope.nvim: Find, Filter, Preview, Pick. All lua, all the time.](https://github.com/nvim-telescope/telescope.nvim)
-  - [nvim-telescope/telescope-file-browser.nvim: File Browser extension for telescope.nvim](https://github.com/nvim-telescope/telescope-file-browser.nvim)
-- [nvim-lualine/lualine.nvim: A blazing fast and easy to configure neovim statusline plugin written in pure lua.](https://github.com/nvim-lualine/lualine.nvim)
-- [L3MON4D3/LuaSnip: Snippet Engine for Neovim written in Lua.](https://github.com/L3MON4D3/LuaSnip)
-- [windwp/nvim-autopairs: autopairs for neovim written by lua](https://github.com/windwp/nvim-autopairs)
-- [onsails/lspkind.nvim: vscode-like pictograms for neovim lsp completion items](https://github.com/onsails/lspkind.nvim)
-- [windwp/nvim-ts-autotag: Use treesitter to auto close and auto rename html tag](https://github.com/windwp/nvim-ts-autotag)
-- [nvim-treesitter/nvim-treesitter: Nvim Treesitter configurations and abstraction layer](https://github.com/nvim-treesitter/nvim-treesitter)
-  - `brew install tree-sitter`
-  - If you get a tree-sitter error, run
-      - `brew update && brew upgrade tree-sitter`
-      - Execute `:TSUpdate` on neovim
-- [akinsho/bufferline.nvim: A snazzy bufferline for Neovim](https://github.com/akinsho/bufferline.nvim)
-- [neovim/nvim-lspconfig: Quickstart configs for Nvim LSP](https://github.com/neovim/nvim-lspconfig) - TypeScript
-  - [glepnir/lspsaga.nvim: neovim lsp plugin](https://github.com/glepnir/lspsaga.nvim)
-  - [williamboman/nvim-lsp-installer: Neovim plugin that allow you to seamlessly manage LSP servers with :LspInstall. With full Windows support! Further development has moved to https://github.com/williamboman/mason.nvim!](https://github.com/williamboman/nvim-lsp-installer)
-    - `npm install -g typescript typescript-language-server`
-  - [sumneko/lua-language-server: A language server that offers Lua language support - programmed in Lua](https://github.com/sumneko/lua-language-server)
-    - `brew install lua-language-server`
-- [hrsh7th/nvim-cmp: A completion plugin for neovim coded in Lua.](https://github.com/hrsh7th/nvim-cmp) - IntelliSense
-- [jose-elias-alvarez/null-ls.nvim: Use Neovim as a language server to inject LSP diagnostics, code actions, and more via Lua.](https://github.com/jose-elias-alvarez/null-ls.nvim) - formatter
-  - [MunifTanjim/prettier.nvim: Prettier plugin for Neovim's built-in LSP client.](https://github.com/MunifTanjim/prettier.nvim)
-  - [fsouza/prettierd: prettier, as a daemon, for ludicrous formatting speed.](https://github.com/fsouza/prettierd)
-    - `npm install -g @fsouza/prettierd`
-  - [JohnnyMorganz/StyLua: An opinionated Lua code formatter](https://github.com/JohnnyMorganz/StyLua)
-    - `cargo install stylua`
-    - Execute formatting `;a`
-- [lukas-reineke/indent-blankline.nvim: Indent guides for Neovim](https://github.com/lukas-reineke/indent-blankline.nvim)
-- [mrjones2014/nvim-ts-rainbow: Rainbow parentheses for neovim using tree-sitter.](https://github.com/mrjones2014/nvim-ts-rainbow)
-- [folke/zen-mode.nvim: 🧘 Distraction-free coding for Neovim](https://github.com/folke/zen-mode.nvim)
-- [rcarriga/nvim-notify: A fancy, configurable, notification manager for NeoVim](https://github.com/rcarriga/nvim-notify)
-    - require("notify")("My super important message")
+- [folke/lazy.nvim](https://github.com/folke/lazy.nvim) - plugin manager
+- [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) - fuzzy finder
+  - [nvim-telescope/telescope-file-browser.nvim](https://github.com/nvim-telescope/telescope-file-browser.nvim)
+- [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) - statusline
+- [akinsho/bufferline.nvim](https://github.com/akinsho/bufferline.nvim) - tabline
+- [b0o/incline.nvim](https://github.com/b0o/incline.nvim) - floating file name
+- [nvimdev/dashboard-nvim](https://github.com/nvimdev/dashboard-nvim) - start screen
+- [catppuccin/nvim](https://github.com/catppuccin/nvim) / [ellisonleao/gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) - colorschemes
+- [nvim-treesitter/nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) - syntax highlighting (`main` branch)
+  - Needs `tree-sitter-cli` and a C compiler to build parsers: `brew install tree-sitter-cli`
+  - If you get a tree-sitter error, run `:TSUpdate`
+- [neovim/nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) - LSP server configs (used through `vim.lsp.config` / `vim.lsp.enable`)
+  - [mason-org/mason.nvim](https://github.com/mason-org/mason.nvim) / [mason-org/mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) - install LSP servers with `:Mason`
+  - [nvimdev/lspsaga.nvim](https://github.com/nvimdev/lspsaga.nvim) - LSP UIs (hover, finder, rename, code action)
+- [hrsh7th/nvim-cmp](https://github.com/hrsh7th/nvim-cmp) - completion
+  - [L3MON4D3/LuaSnip](https://github.com/L3MON4D3/LuaSnip) - snippets
+  - [onsails/lspkind.nvim](https://github.com/onsails/lspkind.nvim) - completion icons
+- [stevearc/conform.nvim](https://github.com/stevearc/conform.nvim) - format on save
+  - [JohnnyMorganz/StyLua](https://github.com/JohnnyMorganz/StyLua) for Lua: `cargo install stylua`
+  - [fsouza/prettierd](https://github.com/fsouza/prettierd) for JS/TS: `npm install -g @fsouza/prettierd`
+- [MunifTanjim/prettier.nvim](https://github.com/MunifTanjim/prettier.nvim) - format with `;a`
+- [mfussenegger/nvim-lint](https://github.com/mfussenegger/nvim-lint) - lint on save
+- [windwp/nvim-autopairs](https://github.com/windwp/nvim-autopairs)
+- [lukas-reineke/indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) - indent guides
+- [folke/zen-mode.nvim](https://github.com/folke/zen-mode.nvim) - `:ZenMode`
+- [rcarriga/nvim-notify](https://github.com/rcarriga/nvim-notify) - notifications
+- [ray-x/go.nvim](https://github.com/ray-x/go.nvim) - Go
+- [ThePrimeagen/refactoring.nvim](https://github.com/ThePrimeagen/refactoring.nvim)
+- [hisasann/run-storm.nvim](https://github.com/hisasann/run-storm.nvim) - open the current file in JetBrains IDEs
+- [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim) - Claude Code IDE integration (see below)
+
+## Claude Code
+
+[coder/claudecode.nvim](https://github.com/coder/claudecode.nvim) connects Neovim to Claude Code.
+Claude Code's diffs open in Neovim, and you can send the current file or a selection to Claude.
+
+This config does not open Claude inside Neovim. Run `claude` in another tmux pane, then type `/ide` in Claude and pick Neovim.
+
+| Key | Action |
+|---|---|
+| `<Space>yb` | Add the current file to Claude |
+| `<Space>y` (visual) | Send the selection to Claude |
+| `<Space>ya` | Accept Claude's diff |
+| `<Space>yd` | Reject Claude's diff |
 
 ## Shell setup
 
@@ -63,33 +83,13 @@
 ## Install Neovim
 
 ```bash
-$ brew install neovim
+$ brew install neovim tree-sitter-cli
 ```
 
-## Already installed Neovim
+To update an installed Neovim:
 
-If it is already included, uninstall it and then install it.
-
-We start with `unlink`, but if you have never installed neovim via brew, you only need to `install`.
-
-```
-$ brew unlink neovim
-$ brew uninstall --force neovim
-$ brew install --HEAD neovim
-$ brew link neovim
-```
-
-If you get an Xcode error, do the following
-
-```
-$ sudo rm -rf /Library/Developer/CommandLineTools
-$ sudo xcode-select --install
-```
-
-If you have not yet installed neovim, run this command.
-
-```
-$ brew install --HEAD neovim
+```bash
+$ brew upgrade neovim
 ```
 
 ## For init.lua configuration files
@@ -98,9 +98,16 @@ $ brew install --HEAD neovim
 git clone git@github.com:hisasann/neovim.git ~/.config/nvim
 ```
 
-If you get an error with defx.nvim, etc., running the following on neovim may fix the problem.
+Start `nvim` once. lazy.nvim installs itself and all plugins on the first start.
 
-    :UpdateRemotePlugins
+### Moving from the packer.nvim version
+
+If you used this config with packer.nvim before, packer's plugins are still loaded from `~/.local/share/nvim/site/pack/packer`.
+Remove that directory (or move it somewhere else) before starting Neovim, then run `:Lazy sync`.
+
+```bash
+$ mv ~/.local/share/nvim/site/pack/packer ~/packer-backup
+```
 
 ## Type checking with nvim-lspconfig
 
@@ -108,13 +115,11 @@ If you get an error with defx.nvim, etc., running the following on neovim may fi
 
 If `lsp` is not working properly, you may want to check with the following command.
 
-- `:LspInfo` shows the status of active and configured language servers.
+- `:checkhealth vim.lsp` (or `:LspInfo`) shows the status of active and configured language servers.
+- `:LspRestart` restarts the language servers of the current buffer.
 
-The following support tab-completion for all arguments:
-
-- `:LspStart <config_name>` Start the requested server name. Will only succesfully start if the command detects a root directory matching the current config. Pass `autostart = false` to your `.setup{}` call for a language server if you would like to launch clients solely with this command. Defaults to all servers matching current buffer filetype.
-- `:LspStop <client_id>` Defaults to stopping all buffer clients.
-- `:LspRestart <client_id>` Defaults to restarting all buffer clients.
+Language servers are started only when their command is found in `PATH`: `lua-language-server`, `typescript-language-server`, `gopls`, `sourcekit-lsp`.
+Install missing ones with `:Mason`.
 
 [neovim/nvim-lspconfig: Quickstart configurations for the Nvim LSP client](https://github.com/neovim/nvim-lspconfig)
 
@@ -122,28 +127,20 @@ The following support tab-completion for all arguments:
 
 This is useful because it can produce floating windows, etc., which was not possible with coc.nvim.
 
-[glepnir/lspsaga.nvim: neovim lsp plugin](https://github.com/glepnir/lspsaga.nvim)
+[nvimdev/lspsaga.nvim: neovim lsp plugin](https://github.com/nvimdev/lspsaga.nvim)
 
 ### What is required for TypeScript type checking.
 
-If `typescript typescript-language-server` is not installed globally, then
+`typescript-language-server` must be in `PATH`. If it is not, you will get an error like
 
 ```
-client 1 quit with exit code 126 and signal 0
-If not, you will get error messages like
+Client ts_ls quit with exit code 1 and signal 0
 ```
 
-error message will appear in the status bar.
+The easiest way is to install it with `:MasonInstall typescript-language-server`.
+It does not depend on the Node.js version of each project (`.node-version`, mise, etc.).
 
-Also, if you are using `.node-version` or other node version control, you will need to install the following in multiple npm environments.
-
-If lsp does not work properly, make a habit of typing
-
-```
-npm i -g typescript typescript-language-server
-```
-
-[theia-ide/typescript-language-server: TypeScript & JavaScript Language Server](https://github.com/theia-ide/typescript-language-server)
+[typescript-language-server/typescript-language-server: TypeScript & JavaScript Language Server](https://github.com/typescript-language-server/typescript-language-server)
 
 ### Learn Lua
 
