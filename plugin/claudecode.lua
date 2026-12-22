@@ -10,7 +10,7 @@ claudecode.setup({
 	},
 })
 
-vim.keymap.set("n", "<leader>cb", "<Cmd>ClaudeCodeAdd %<CR>", { desc = "Add current buffer to Claude" })
-vim.keymap.set("v", "<leader>cs", "<Cmd>ClaudeCodeSend<CR>", { desc = "Send selection to Claude" })
-vim.keymap.set("n", "<leader>ca", "<Cmd>ClaudeCodeDiffAccept<CR>", { desc = "Accept Claude diff" })
-vim.keymap.set("n", "<leader>cd", "<Cmd>ClaudeCodeDiffDeny<CR>", { desc = "Deny Claude diff" })
+vim.keymap.set("n", "<leader>yb", "<Cmd>ClaudeCodeAdd %<CR>", { desc = "Add current buffer to Claude" })
+vim.keymap.set("v", "<leader>y", "<Cmd>ClaudeCodeSend<CR>", { desc = "Send selection to Claude" })
+vim.keymap.set("n", "<leader>ya", "<Cmd>ClaudeCodeDiffAccept<CR>", { desc = "Accept Claude diff" })
+vim.keymap.set("n", "<leader>yd", "<Cmd>ClaudeCodeDiffDeny<CR>", { desc = "Deny Claude diff" })
