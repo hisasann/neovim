@@ -1,20 +1,13 @@
--- Mason設定
+-- Mason設定（LSP サーバやツールを入れる道具。:Mason で開く）
 local status, mason = pcall(require, "mason")
 if not status then
 	return
 end
 
-local status2, mason_lspconfig = pcall(require, "mason-lspconfig")
-if not status2 then
-	return
-end
-
 mason.setup()
 
-mason_lspconfig.setup({
-	ensure_installed = {
-		"lua_ls",
-		"ts_ls",
-		"gopls",
-	},
-})
+-- mason で入れたサーバは mason-lspconfig が自動で有効にする
+local status2, mason_lspconfig = pcall(require, "mason-lspconfig")
+if status2 then
+	mason_lspconfig.setup()
+end
